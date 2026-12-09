@@ -9,5 +9,14 @@ resource "aws_redshift_integration" "redshift_integrations" {
   kms_key_id                    = each.value.kms_key_id
   region                        = each.value.region
   tags                          = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
